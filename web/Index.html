@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b16"><meta name="description" content="Multilingual AI video transcription">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css">
+  <title>VoxScript AI — Video Transcriber</title>
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<header class="topbar">
+  <a class="brand" href="/"><span class="logo">V</span><span>VOXSCRIPT <b>AI</b><small>VIDEO TRANSCRIBER</small></span></a>
+  <div class="top-actions"><span class="status"><i></i> SYSTEM ONLINE</span><button id="installBtn" class="ghost hidden">Install App</button></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="eyebrow"><span></span> MULTILINGUAL SPEECH INTELLIGENCE</div>
+    <h1>Turn every voice into<br><em>searchable text.</em></h1>
+    <p>Upload a video. Let AI detect the language, recognize speech and organize the conversation.</p>
+  </section>
+  <section class="workspace">
+    <div class="section-head"><div><span class="kicker">01 / INPUT SOURCE</span><h2>Upload your video</h2></div><span class="limit">MAX DURATION <b>05:00</b></span></div>
+    <label class="dropzone" id="dropzone" for="videoInput">
+      <input id="videoInput" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-m4v,video/x-matroska">
+      <span class="upload-icon">↑</span><strong>Drop your video here</strong><span>or <u>browse files</u></span>
+      <small>MP4 · MOV · WEBM · M4V · MKV &nbsp; / &nbsp; Up to 5 minutes</small>
+      <div id="fileInfo" class="file-info hidden"></div>
+    </label>
+    <div class="controls">
+      <div class="control"><label>TRANSCRIPTION MODE</label><select id="mode"><option value="speaker">Speaker labels + timestamps</option><option value="plain">Standard transcription</option></select></div>
+      <div class="control"><label>LANGUAGE</label><div class="auto-language">◎ &nbsp; Auto-detect language</div></div>
+    </div>
+    <button id="transcribeBtn" class="primary" disabled><span>✦</span> Start transcription <b>→</b></button>
+    <div id="progress" class="progress hidden"><div class="spinner"></div><div><b>AI is listening...</b><small>Extracting audio and recognizing speech. Keep this page open.</small></div></div>
+    <div id="error" class="error hidden"></div>
+  </section>
+  <section id="result" class="workspace result hidden">
+    <div class="section-head"><div><span class="kicker">02 / AI OUTPUT</span><h2>Your transcript</h2></div><span class="complete">● COMPLETE</span></div>
+    <div class="stats"><div><small>DETECTED LANGUAGE</small><b id="language">Auto</b></div><div><small>VIDEO LENGTH</small><b id="duration">—</b></div><div><small>SPEAKERS</small><b id="speakerCount">—</b></div></div>
+    <div class="result-toolbar"><span>TRANSCRIPT CONTENT</span><div><button id="copyBtn" class="small">Copy text</button><button id="txtBtn" class="small">↓ TXT</button><button id="srtBtn" class="small">↓ SRT</button></div></div>
+    <div id="transcript" class="transcript"></div>
+    <p id="notice" class="notice"></p>
+  </section>
+  <footer><span>VOXSCRIPT AI · V1.0</span><span>YOUR MEDIA IS TEMPORARILY PROCESSED</span></footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
